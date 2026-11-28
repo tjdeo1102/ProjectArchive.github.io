@@ -31,6 +31,19 @@ async function hasWebGLBuild() {
 }
 
 async function launchGame() {
+  if (window.location.protocol === "file:") {
+    buildState.textContent = "HTTP REQUIRED";
+    placeholder.replaceChildren();
+    const notice = document.createElement("div");
+    const message = document.createElement("p");
+    message.textContent = "웹 데모는 파일을 직접 열어 실행할 수 없습니다. 공개 데모 페이지에서 확인해 주세요.";
+    const link = document.createElement("a");
+    link.href = "https://tjdeo1102.github.io/ProjectArchive.github.io/competition-game/";
+    link.textContent = "현재 공개 데모 열기";
+    notice.append(message, link);
+    placeholder.append(notice);
+    return;
+  }
   if (!await hasWebGLBuild()) {
     buildState.textContent = "BUILD PENDING";
     console.error("Unity loader not found:", buildConfig.loaderUrl);
