@@ -1,0 +1,10 @@
+.study .evidence-table-wrap,.study .flow-wrap{overflow-x:auto;margin:1.2rem 0 2rem;border:1px solid var(--edge)}
+.study .evidence-table{width:100%;min-width:680px;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.study .evidence-table th,.study .evidence-table td{padding:.75rem .8rem;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
+.study .evidence-table thead th{background:var(--panel);white-space:nowrap}
+.study .evidence-table caption{text-align:left;padding:.8rem;font-weight:700}
+.study .flow-wrap{background:#101820;padding:1rem}
+.study .flow-wrap svg{display:block;width:100%;min-width:690px;height:auto}
+.study .flow-wrap figcaption{color:#b9c7cc;background:transparent;margin-top:.6rem}
+.study .decision-note{padding:1rem 1.2rem;border-left:3px solid var(--accent);background:var(--panel);margin:1.2rem 0}
+.study .design-steps{padding-left:1.4rem}.study .design-steps li{padding:.35rem 0}
