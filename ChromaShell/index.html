@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Chroma Shell</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css?v=hologram-fade">
+  </head>
+  <body class="is-loading">
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+      <div id="unity-loading-bar" role="status" aria-live="polite" aria-label="Loading Chroma Shell">
+        <div class="boot-grid"></div>
+        <div class="boot-content">
+          <div class="hologram" aria-hidden="true">
+            <div class="holo-ring"></div><div class="holo-ring holo-ring-inner"></div>
+            <div class="holo-crystal-motion"><svg class="holo-crystal" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="holo-fill" d="M120 14 222 132 120 207 18 132Z"/>
+              <path d="M120 14 222 132 120 207 18 132Z M120 14 120 207 M18 132H222 M120 14 78 128 120 207 162 128 120 14 M18 132 120 87 222 132 M18 132 120 168 222 132"/>
+            </svg></div>
+          </div>
+          <div class="boot-progress"><div id="unity-progress-bar-full"></div></div>
+          <div id="loading-status" class="boot-status">LOADING</div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer">CHROMA <span>SHELL</span></div>
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">ARCADE SURVIVAL</div>
+      </div>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingOverlay = document.querySelector("#unity-loading-bar");
+      var loadingStatus = document.querySelector("#loading-status");
+      var unityCreated = false;
+      var mainMenuReady = false;
+      var transitionStarted = false;
+      function revealMainMenu() {
+        if (!unityCreated || !mainMenuReady || transitionStarted) return;
+        transitionStarted = true;
+        document.querySelector("#unity-progress-bar-full").style.width = "100%";
+        loadingStatus.textContent = "READY";
+        // Let the browser paint the completed loader before starting the fade.
+        // Unity startup can occupy the main thread long enough to skip an immediate transition.
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var fallback;
+              function finishTransition() {
+                clearTimeout(fallback);
+                loadingOverlay.removeEventListener("transitionend", onFadeEnd);
+                loadingOverlay.style.display = "none";
+                document.body.classList.remove("is-loading");
+              }
+              function onFadeEnd(event) {
+                if (event.target === loadingOverlay && event.propertyName === "opacity") finishTransition();
+              }
+              loadingOverlay.addEventListener("transitionend", onFadeEnd);
+              loadingOverlay.classList.add("is-ready");
+              fallback = setTimeout(finishTransition, 1800);
+            }, 400);
+          });
+        });
+      }
+      window.chromaShellMarkMenuReady = function () {
+        mainMenuReady = true;
+        revealMainMenu();
+      };
+
+
+      // Shows a temporary message banner/ribbon for a few seconds, or
+      // a permanent error message on top of the canvas if type=='error'.
+      // If type=='warning', a yellow highlight color is used.
+      // Modify or remove this function to customize the visually presented
+      // way that non-critical warnings and error messages are presented to the
+      // user.
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/ChromaShell-WebGL-loading-verified.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/ChromaShell-WebGL-loading-verified.data.unityweb",
+        frameworkUrl: buildUrl + "/ChromaShell-WebGL-loading-verified.framework.js.unityweb",
+        codeUrl: buildUrl + "/ChromaShell-WebGL-loading-verified.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "SquareGame",
+        productName: "Square Game",
+        productVersion: "1.0.25",
+        showBanner: unityShowBanner,
+        // errorHandler: function(err, url, line) {
+        //    alert("error " + err + " occurred at line " + line);
+        //    // Return 'true' if you handled this error and don't want Unity
+        //    // to process it further, 'false' otherwise.
+        //    return true;
+        // },
+      };
+
+
+      // Reassemble split static downloads before Unity consumes them.
+      const splitFiles = new Map(Object.entries({"Build/ChromaShell-WebGL-loading-verified.data.unityweb":{"parts":7,"bytes":61873773},"StreamingAssets/aa/WebGL/gameplay_prefabs_scenes_all_7af25c0043f669887925999a3c5b54aa.bundle":{"parts":2,"bytes":14416711},"StreamingAssets/aa/WebGL/ui_mainmenu_assets_all_aa544846a4cce43cbd7289df434c4a2c.bundle":{"parts":5,"bytes":42203169},"StreamingAssets/aa/WebGL/ui_mainmenu_scenes_all_4b486a8f43cd7f7073802ac53cc13398.bundle":{"parts":4,"bytes":34131756}}).map(([path, file]) =>
+        [new URL(path, document.baseURI).pathname, file]));
+      const browserFetch = window.fetch.bind(window);
+      window.fetch = async function (input, options) {
+        const url = new URL(input instanceof Request ? input.url : input, document.baseURI);
+        const file = splitFiles.get(url.pathname);
+        const method = options?.method ?? (input instanceof Request ? input.method : "GET");
+        if (!file || url.origin !== window.location.origin || method !== "GET") {
+          return browserFetch(input, options);
+        }
+
+        const downloads = await Promise.all(Array.from({ length: file.parts }, (_, index) => {
+          const partUrl = new URL(url);
+          partUrl.pathname += ".part" + (index + 1);
+          return browserFetch(partUrl, options);
+        }));
+        const failed = downloads.find(response => !response.ok);
+        if (failed) throw new Error("Could not download Unity data (HTTP " + failed.status + "): " + failed.url);
+
+        const readers = downloads.map(response => response.body.getReader());
+        let part = 0;
+        const body = new ReadableStream({
+          async pull(controller) {
+            while (part < readers.length) {
+              const { done, value } = await readers[part].read();
+              if (!done) {
+                controller.enqueue(value);
+                return;
+              }
+              part++;
+            }
+            controller.close();
+          },
+          cancel(reason) {
+            return Promise.allSettled(readers.map(reader => reader.cancel(reason)));
+          }
+        });
+        return new Response(body, {
+          headers: { "Content-Type": "application/octet-stream", "Content-Length": String(file.bytes) }
+        });
+      };
+      config.cacheControl = function (url) {
+        return /\.bundle(?:$|\?)/.test(url) ? "must-revalidate" : "no-store";
+      };
+
+      // By default, Unity keeps WebGL canvas render target size matched with
+      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+      // Set this to false if you want to decouple this synchronization from
+      // happening inside the engine, and you would instead like to size up
+      // the canvas DOM size and WebGL render target sizes yourself.
+      // config.matchWebGLToCanvasSize = false;
+
+      // If you would like all file writes inside Unity Application.persistentDataPath
+      // directory to automatically persist so that the contents are remembered when
+      // the user revisits the site the next time, uncomment the following line:
+      // config.autoSyncPersistentDataPath = true;
+      // This autosyncing is currently not the default behavior to avoid regressing
+      // existing user projects that might rely on the earlier manual
+      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
+      // expected to change.
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        // Mobile device style: fill the whole browser client area with the game canvas:
+
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+        // To lower canvas resolution on mobile devices to gain some
+        // performance, uncomment the following line:
+        // config.devicePixelRatio = 1;
+
+
+      } else {
+        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
+      }
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          document.querySelector("#unity-progress-bar-full").style.width = Math.min(99, Math.max(0, 100 * progress)) + "%";
+              }).then((unityInstance) => {
+                unityCreated = true;
+                loadingStatus.textContent = "PREPARING MENU";
+                revealMainMenu();
+                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                  unityInstance.SetFullscreen(1);
+                };
+
+              }).catch((message) => {
+                loadingStatus.textContent = "LOAD FAILED — PLEASE REFRESH";
+                console.error("Unity load failed:", message);
+              });
+            };
+
+      script.onerror = function () {
+        loadingStatus.textContent = "LOAD FAILED — PLEASE REFRESH";
+        console.error("Could not load Unity loader:", loaderUrl);
+      };
+      // Paint the loading overlay and its animated layers before Unity starts work.
+      requestAnimationFrame(function () {
+        setTimeout(function () { document.body.appendChild(script); }, 0);
+      });
+
+    </script>
+  </body>
+</html>
