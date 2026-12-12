@@ -159,13 +159,3 @@ figcaption, .study figcaption, .heading span, .wordmark small {color: var(--mute
 .feature figure:has(.virtual-guitar-artwork),
 .feature figure .virtual-guitar-artwork {background:#fff}
 .feature figure:has(.virtual-guitar-artwork) {padding:0}
-.note-actions .service-link {
-  display:inline-flex;
-  align-items:center;
-  gap:.35rem;
-  padding:0 .8rem;
-  border-color:var(--edge);
-  border-radius:8px;
-  color:var(--accent);
-}
-.note-actions .service-link:is(:hover,:focus-visible) {background:var(--selected)}
