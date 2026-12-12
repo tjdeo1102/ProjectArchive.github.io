@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Virtual Guitar · 곽성대</title><link rel="stylesheet" href="../archive.css"></head>
+<body><a class="skip" href="#note">본문 바로가기</a><header><a class="wordmark" href="../">곽성대 <small>/ 소프트웨어 개발자</small></a><nav><a href="../#projects">작품 목록</a></nav></header>
+<div class="notebook">
+<aside class="note-sidebar">
+<details open><summary>서비스와 연구</summary><nav aria-label="서비스와 연구">
+<a href="online-judge.html">LITMUS</a>
+<a href="waterway.html">AI·QGIS 소하천 점용 탐지</a>
+<a href="k-detect.html">K-Detect</a>
+<a href="virtual-guitar.html" aria-current="page">Virtual Guitar</a>
+</nav></details>
+<details open><summary>게임 프로젝트</summary><nav aria-label="게임 프로젝트">
+<a href="darknight.html">Project Darknight</a>
+<a href="mafia-village.html">마피아 마을</a>
+<a href="chroma-shell.html">Chroma Shell</a>
+<a href="scent-atelier.html">냥젤리 조향 공방</a>
+<a href="tower-thumble.html">Tower Thumble</a>
+<a href="mario-64.html">Super Mario 64 NDS</a>
+<a href="spellcraft-vr.html">Spellcraft VR</a>
+</nav></details>
+</aside>
+<script>if(matchMedia("(max-width:760px)").matches)document.querySelectorAll(".note-sidebar details").forEach(d=>d.open=false)</script>
+<main class="study" id="note">
+  <p class="note-label">개발노트</p>
+  <p class="kicker">2023.05–06 · 실시간 손 추적 · Python, MediaPipe, OpenCV, PyQt</p>
+  <h1>Virtual Guitar</h1>
+  <p class="lead">웹캠에 손을 비추면 연주할 수 있는 가상 기타를 만들었습니다. 왼손 자세로 코드를 선택하고, 오른손으로 줄을 튕기는 동작을 인식해 음을 재생합니다.</p>
+  <div class="note-actions"><a class="resource-icon" href="../assets/projects/virtual-guitar.jpg" title="이미지 확대" aria-label="Virtual Guitar · 이미지 확대"><svg data-icon="images-outline" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M432 112V96a48.14 48.14 0 00-48-48H64a48.14 48.14 0 00-48 48v256a48.14 48.14 0 0048 48h16" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32"/><rect x="96" y="128" width="400" height="336" rx="45.99" ry="45.99" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32"/><ellipse cx="372.92" cy="219.64" rx="30.77" ry="30.55" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path d="M342.15 372.17L255 285.78a30.93 30.93 0 00-42.18-1.21L96 387.64M265.23 464l118.59-117.73a31 31 0 0141.46-1.87L496 402.91" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/></svg></a></div>
+  <img src="../assets/projects/virtual-guitar.jpg" alt="Virtual Guitar 프로젝트 로고">
+<section id="hand-input">
+  <h2>손 추적과 연주 입력</h2>
+  <div>
+    <p>OpenCV로 웹캠 영상을 받아 MediaPipe로 손 관절 좌표를 추적했습니다. 왼손의 자세를 사용자가 지정한 기타 코드와 연결하고, 오른손의 굽힘 동작으로 줄을 튕기도록 했습니다. 핑거스타일에서는 엄지가 위치한 영역에 따라 다른 저음 줄을 선택합니다.</p>
+  </div>
+</section>
+<section id="play-modes">
+  <h2>인식이 어려울 때의 조작 방식</h2>
+  <div>
+    <p>웹캠 프레임과 손 인식 상태에 따라 손짓이 끊길 수 있어, 손 추적으로 연주하는 핑거스타일과 키보드로 줄을 입력하는 스트로크·핑거스타일 모드를 구현했습니다.</p>
+  </div>
+</section>
+<section id="mapping">
+  <h2>코드 매핑과 설정 저장</h2>
+  <div>
+    <p>PyQt 설정 화면에서 각 손 자세에 연결할 코드를 바꿀 수 있도록 했습니다. 사용자가 만든 매핑을 저장하고 다시 불러올 수 있어 원하는 코드 구성을 반복해서 사용할 수 있습니다.</p>
+  </div>
+</section>
+  <p>참고 자료 · <a href="https://aromatic-beryllium-4ce.notion.site/24dcce9c8a23817eb964d299b2a3a6f8">Virtual Guitar 프로젝트 기록과 시연</a></p>
+</main>
+<aside class="note-toc"><h2>이 글의 목차</h2><nav aria-label="이 글의 목차">
+<a href="#hand-input">손 추적과 연주 입력</a>
+<a href="#play-modes">인식이 어려울 때의 조작 방식</a>
+<a href="#mapping">코드 매핑과 설정 저장</a>
+</nav></aside>
+</div>
+<footer><a href="../#projects">모든 프로젝트 보기 ↑</a></footer>
+</body></html>

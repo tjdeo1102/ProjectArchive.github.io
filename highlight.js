@@ -1,6 +1,6 @@
 (() => {
   const original = document.querySelector('.feature');
-  const cards = [...document.querySelectorAll('#projects .grid article')].filter(card => card.querySelector('.visual img, .night'));
+  const cards = [...document.querySelectorAll('#projects [data-highlight]')].filter(card => card.querySelector('.visual img, .night'));
   if (!original || !cards.length) return;
   const gallery = document.createElement('div');
   gallery.className = 'highlights';
@@ -15,7 +15,7 @@
     const copy = document.createElement('div');
     const kicker = document.createElement('p');
     kicker.className = 'kicker';
-    kicker.textContent = card.querySelector('small').textContent;
+    kicker.append(...card.querySelector('small').cloneNode(true).childNodes);
     const title = document.createElement('h1');
     title.textContent = card.querySelector('h3').textContent;
     copy.append(kicker, title, card.querySelector('.body p').cloneNode(true), card.querySelector('.note-actions').cloneNode(true));
@@ -36,7 +36,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'highlight-dot';
-    button.setAttribute('aria-label', (i + 1) + '번째 프로젝트 보기');
+    button.setAttribute('aria-label', `${slide.querySelector('h1').textContent} 하이라이트 보기`);
     button.addEventListener('click', () => { show(i); restart(); });
     controls.append(button);
     return button;

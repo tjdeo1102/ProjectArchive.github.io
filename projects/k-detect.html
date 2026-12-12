@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K-Detect | 전동 킥보드 이용 위반 탐지 · 곽성대</title><link rel="stylesheet" href="../archive.css"></head>
+<body><a class="skip" href="#note">본문 바로가기</a><header><a class="wordmark" href="../">곽성대 <small>/ 소프트웨어 개발자</small></a><nav><a href="../#projects">작품 목록</a></nav></header>
+<div class="notebook">
+<aside class="note-sidebar">
+<details open><summary>서비스와 연구</summary><nav aria-label="서비스와 연구">
+<a href="online-judge.html">LITMUS</a>
+<a href="waterway.html">AI·QGIS 소하천 점용 탐지</a>
+<a href="k-detect.html" aria-current="page">K-Detect</a>
+<a href="virtual-guitar.html">Virtual Guitar</a>
+</nav></details>
+<details open><summary>게임 프로젝트</summary><nav aria-label="게임 프로젝트">
+<a href="darknight.html">Project Darknight</a>
+<a href="mafia-village.html">마피아 마을</a>
+<a href="chroma-shell.html">Chroma Shell</a>
+<a href="scent-atelier.html">냥젤리 조향 공방</a>
+<a href="tower-thumble.html">Tower Thumble</a>
+<a href="mario-64.html">Super Mario 64 NDS</a>
+<a href="spellcraft-vr.html">Spellcraft VR</a>
+</nav></details>
+</aside>
+<script>if(matchMedia("(max-width:760px)").matches)document.querySelectorAll(".note-sidebar details").forEach(d=>d.open=false)</script>
+<main class="study" id="note">
+  <p class="note-label">개발노트</p>
+  <p class="kicker">2023.12 · 전북대학교 · 오픈소스 SW 해커톤 · 데이터 후처리 및 경보 연동</p>
+  <h1>K-Detect | 전동 킥보드 이용 위반 탐지</h1>
+  <p class="lead">교내 전동 킥보드 이용 영상에서 안전 수칙 위반 후보를 찾아 경보음을 울리는 프로토타입을 만들었습니다. 저는 YOLOv8 입력 데이터 정리와 탐지 결과를 경보에 연결하는 작업을 맡았습니다.</p>
+  <div class="note-actions"><a class="resource-icon" href="../assets/projects/k-detect.jpg" title="이미지 확대" aria-label="K-Detect | 전동 킥보드 이용 위반 탐지 · 이미지 확대"><svg data-icon="images-outline" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M432 112V96a48.14 48.14 0 00-48-48H64a48.14 48.14 0 00-48 48v256a48.14 48.14 0 0048 48h16" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32"/><rect x="96" y="128" width="400" height="336" rx="45.99" ry="45.99" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32"/><ellipse cx="372.92" cy="219.64" rx="30.77" ry="30.55" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path d="M342.15 372.17L255 285.78a30.93 30.93 0 00-42.18-1.21L96 387.64M265.23 464l118.59-117.73a31 31 0 0141.46-1.87L496 402.91" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/></svg></a></div>
+  <img src="../assets/projects/k-detect.jpg" alt="전동 킥보드 탐지 프로젝트 K-Detect 발표 표지">
+<section id="scope">
+  <h2>탐지 대상과 데이터</h2>
+  <div>
+    <p>캠퍼스 영상에서 헬멧 미착용과 2인 탑승 같은 이용 유형을 구분하는 것이 목표였습니다. 모델이 영상에서 대상과 유형을 구분할 수 있도록 라벨을 정리하고, 학습에 사용할 데이터 구조를 맞췄습니다.</p>
+  </div>
+</section>
+<section id="alert">
+  <h2>탐지 결과를 경보로 연결</h2>
+  <div>
+    <p>팀의 YOLOv8 모델에서 나온 결과를 후처리해 위반 유형을 확인하고, 검토 대상으로 정한 유형을 탐지하면 경보음을 재생하는 흐름을 구현했습니다. 탐지 결과가 실제 사용자에게 전달되는 과정까지 프로토타입으로 연결했습니다.</p>
+  </div>
+</section>
+<section id="result">
+  <h2>결과</h2>
+  <div>
+    <p>전동 킥보드 이용 유형 분류와 경보 프로토타입을 해커톤에 출품했습니다. 제1회 오픈소스 SW 아이디어 해커톤 캠프에서 최우수상(2nd Prize)을 받았습니다.</p>
+  </div>
+</section>
+  <p>참고 자료 · <a href="https://aromatic-beryllium-4ce.notion.site/24dcce9c8a238109bdddc1b4663cddb1">K-Detect 프로젝트 기록</a></p>
+</main>
+<aside class="note-toc"><h2>이 글의 목차</h2><nav aria-label="이 글의 목차">
+<a href="#scope">탐지 대상과 데이터</a>
+<a href="#alert">탐지 결과를 경보로 연결</a>
+<a href="#result">결과</a>
+</nav></aside>
+</div>
+<footer><a href="../#projects">모든 프로젝트 보기 ↑</a></footer>
+</body></html>
