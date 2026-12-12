@@ -1,7 +1,6 @@
 (() => {
   const original = document.querySelector('.feature');
-  const mediaSelector = '.visual picture, .visual img, .night';
-  const cards = [...document.querySelectorAll('#projects [data-highlight]')].filter(card => card.querySelector(mediaSelector));
+  const cards = [...document.querySelectorAll('#projects [data-highlight]')].filter(card => card.querySelector('.visual img, .night'));
   if (!original || !cards.length) return;
   const gallery = document.createElement('div');
   gallery.className = 'highlights';
@@ -21,9 +20,8 @@
     title.textContent = card.querySelector('h3').textContent;
     copy.append(kicker, title, card.querySelector('.body p').cloneNode(true), card.querySelector('.note-actions').cloneNode(true));
     const figure = document.createElement('figure');
-    const media = card.querySelector(mediaSelector).cloneNode(true);
-    const image = media.matches('picture') ? media.querySelector('img') : media;
-    if (image?.tagName === 'IMG') image.loading = 'lazy';
+    const media = card.querySelector('.visual img, .night').cloneNode(true);
+    if (media.tagName === 'IMG') media.loading = 'lazy';
     figure.append(media);
     slide.append(copy, figure);
     gallery.append(slide);
