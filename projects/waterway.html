@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>소하천 불법 점용 탐지 · 곽성대</title><link rel="stylesheet" href="../archive.css"></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI·QGIS 기반 소하천 불법 점용 탐지 | LX–전북대 · 곽성대</title><link rel="stylesheet" href="../archive.css"></head>
 <body><a class="skip" href="#note">본문 바로가기</a><header><a class="wordmark" href="../">곽성대 <small>/ Game Developer</small></a><nav><a href="../#projects">작품 목록</a></nav></header>
 <div class="notebook"><aside class="note-sidebar"><details open><summary>프로젝트</summary><nav aria-label="프로젝트"><a href="darknight.html">Project Darknight</a>
 <a href="mafia-village.html">마피아 마을</a>
@@ -8,13 +8,47 @@
 <a href="tower-thumble.html">Tower Thumble</a>
 <a href="mario-64.html">Super Mario 64 NDS</a>
 <a href="spellcraft-vr.html">Spellcraft VR</a>
-<a href="waterway.html" aria-current="page">소하천 불법 점용 탐지</a>
-<a href="online-judge.html">온라인 저지</a></nav></details></aside><script>if(matchMedia("(max-width:760px)").matches)document.querySelectorAll(".note-sidebar details").forEach(d=>d.open=false)</script><main class="study" id="note"><p class="note-label">개발노트</p><p class="kicker">산학협력 · 컴퓨터 비전 · 2023.09–12 · 4인 팀</p><h1>소하천 불법 점용 탐지</h1><p class="lead">드론 영상에서 탐지한 객체가 어느 필지에 걸치는지 관리자가 QGIS에서 원본 영상과 함께 확인하는 도구입니다.</p>
-<div class="note-actions"><a class="resource-icon" href="https://github.com/tjdeo1102/JBNU_Capstone-2023" title="GitHub 소스" aria-label="소하천 불법 점용 탐지 · GitHub 소스"><svg data-icon="logo-github" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.56 17.56 0 003.8.4c8.3 0 11.5-6.1 11.5-11.4 0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 01-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5-10.2-26.5-24.9-33.6-24.9-33.6-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8 11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0025.6-6c2-14.8 7.8-24.9 14.2-30.7-49.7-5.8-102-25.5-102-113.5 0-25.1 8.7-45.6 23-61.6-2.3-5.8-10-29.2 2.2-60.8a18.64 18.64 0 015-.5c8.1 0 26.4 3.1 56.6 24.1a208.21 208.21 0 01112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.64 18.64 0 015 .5c12.2 31.6 4.5 55 2.2 60.8 14.3 16.1 23 36.6 23 61.6 0 88.2-52.4 107.6-102.3 113.3 8 7.1 15.2 21.1 15.2 42.5 0 30.7-.3 55.5-.3 63 0 5.4 3.1 11.5 11.4 11.5a19.35 19.35 0 004-.4C415.9 449.2 480 363.1 480 261.7 480 134.9 379.7 32 256 32z"/></svg></a></div>
-<img loading="lazy" src="../assets/projects/waterway.gif" alt="소하천 불법 점용 탐지 프로젝트 화면">
-<section id="section-1"><h2>영상에서 지도까지</h2><div><h3>탐지와 좌표 변환</h3><p>데이터 증강과 라벨 가공을 맡았습니다. YOLOv8 출력에서 라벨과 좌표를 추출해 CSV로 정리하고 QGIS 지목 정보에 연결했습니다.</p>
-<h3>경계에 걸친 객체</h3><p>좌표 오차 때문에 탐지 결과만으로 점용 여부를 확정하기 어려웠습니다. 플러그인에서 원본과 분석 결과를 함께 살펴볼 수 있도록 구성했습니다.</p></div></section>
-<section id="section-2"><h2>결과</h2><div><h3>캡스톤디자인 경진대회 대상</h3><p>점용 상황을 구성한 테스트 데이터로 처리 과정을 시연했습니다. 2023년 2학기 전북대학교 SW 캡스톤디자인 경진대회에서 대상을 받았습니다.</p></div></section>
+<a href="waterway.html" aria-current="page">AI·QGIS 소하천 점용 탐지</a>
+<a href="online-judge.html">LITMUS</a></nav></details></aside><script>if(matchMedia("(max-width:760px)").matches)document.querySelectorAll(".note-sidebar details").forEach(d=>d.open=false)</script><main class="study" id="note"><p class="note-label">개발노트</p><p class="kicker">산학협력 · 2023.09–12 · 4인 팀 · 탐지 데이터 후처리 및 QGIS 개발</p><h1>AI·QGIS 기반 소하천 불법 점용 탐지 | LX–전북대</h1><p class="lead">드론 영상에서 검출한 객체를 하천 지목 필지와 대조해 점용 의심 후보를 표시했습니다. 저는 탐지 결과를 CSV로 넘기는 후처리와 QGIS 플러그인 개발을 맡았습니다.</p>
+<div class="note-actions"><a class="resource-icon" href="https://github.com/tjdeo1102/JBNU_Capstone-2023" title="GitHub 소스" aria-label="AI·QGIS 소하천 점용 탐지 · GitHub 소스"><svg data-icon="logo-github" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.56 17.56 0 003.8.4c8.3 0 11.5-6.1 11.5-11.4 0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 01-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5-10.2-26.5-24.9-33.6-24.9-33.6-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8 11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0025.6-6c2-14.8 7.8-24.9 14.2-30.7-49.7-5.8-102-25.5-102-113.5 0-25.1 8.7-45.6 23-61.6-2.3-5.8-10-29.2 2.2-60.8a18.64 18.64 0 015-.5c8.1 0 26.4 3.1 56.6 24.1a208.21 208.21 0 01112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.64 18.64 0 015 .5c12.2 31.6 4.5 55 2.2 60.8 14.3 16.1 23 36.6 23 61.6 0 88.2-52.4 107.6-102.3 113.3 8 7.1 15.2 21.1 15.2 42.5 0 30.7-.3 55.5-.3 63 0 5.4 3.1 11.5 11.4 11.5a19.35 19.35 0 004-.4C415.9 449.2 480 363.1 480 261.7 480 134.9 379.7 32 256 32z"/></svg></a></div>
+<img loading="lazy" src="../assets/projects/waterway.gif" alt="QGIS에서 소하천 점용 의심 후보를 확인하는 화면">
+<section id="detection-scope">
+  <h2>점용 의심 후보를 정한 기준</h2>
+  <div>
+    <p>현장 신고가 들어오면 담당자가 먼저 해당 위치의 지목을 확인하고, 영상 속 객체와 필지 경계를 대조해야 했습니다. LX와 전북대의 산학협력 과제에서는 이 두 확인 절차를 한 화면에 모아 검토할 후보를 좁히는 데 초점을 맞췄습니다.</p>
+    <p>팀은 하천 점용 관련 공문 사례를 참고해 AI Hub 아산시 드론 영상 데이터의 9개 라벨 중 경작지(004), 비닐하우스(005), 가건물(006), 천막(008)을 우선 검토 대상으로 정했습니다. 이 네 유형의 객체가 하천 지목 필지에 위치하면 점용 의심 후보로 표시했습니다.</p>
+  </div>
+</section>
+<section id="section-1">
+  <h2>YOLOv8 탐지와 CSV 후처리</h2>
+  <div>
+    <h3>학습 데이터와 모델 선정</h3>
+    <p>팀은 전처리한 이미지 13만 5천 장으로 여러 모델을 같은 조건에서 학습하고, 평가 지표를 비교해 YOLOv8을 최종 모델로 선택했습니다.</p>
+    <h3>탐지 결과를 QGIS 입력으로 변환</h3>
+    <p>객체 탐지는 드론 지도 TIF와 학습된 가중치를 입력받아 예측 이미지와 탐지 정보를 생성합니다. 후처리에서는 검토 대상 라벨을 골라 객체 ID, 원본 파일명, 클래스, 폴리곤 중심점, 바운딩 박스 좌표를 <code>output.csv</code>에 담았습니다. 이 CSV가 모델의 탐지 결과를 QGIS 필지 데이터와 대조하는 입력이 됩니다.</p>
+  </div>
+</section>
+<section id="qgis-review">
+  <h2>QGIS에서 필지 대조와 결과 검토</h2>
+  <div>
+    <h3>좌표계를 맞추고 중심점으로 필지 확인</h3>
+    <p>QGIS 3.34에서 드론 지도와 토지소유정보 등 입력 데이터의 좌표계를 EPSG:5186으로 맞췄습니다. 플러그인은 탐지 결과를 필지 정보와 대조합니다. 바운딩 박스 중심점과 폴리곤 중심점 중 어느 좌표를 사용할지 선택할 수 있고, 선택한 점이 하천 지목 필지에 들어오면 검토 후보로 올립니다.</p>
+    <h3>경계에 걸친 객체는 원본 영상과 비교</h3>
+    <p>중심점 기준은 객체의 위치를 빠르게 추릴 수 있지만, 좌표 오차나 필지 경계에 걸친 객체는 원본 대조가 필요합니다. 결과 이미지에서는 하천 지목을 파란색으로, 일반 탐지 박스를 초록색으로, 점용 의심 후보 박스를 빨간색으로 표시했습니다. 담당자가 원본 영상과 비교해 표시된 위치를 확인할 수 있게 했습니다.</p>
+    <p>결과 CSV에는 이미지 파일명, 필지 고유번호, 법정동명, 객체 라벨 번호, 지목 코드·이름, 후보로 표시한 사유를 남겼습니다.</p>
+  </div>
+</section>
+<section id="section-2">
+  <h2>시연과 수상</h2>
+  <div>
+    <p>점용 상황을 구성한 테스트 데이터로 객체 탐지부터 필지 대조, 원본 확인, 결과 내보내기까지 시연했습니다. 2023년 2학기 전북대학교 SW 캡스톤디자인 경진대회에서 대상을 받았습니다.</p>
+    <p>참고 자료 · <a href="https://github.com/tjdeo1102/JBNU_Capstone-2023/blob/main/README.md">프로젝트 README</a> · <a href="https://github.com/tjdeo1102/JBNU_Capstone-2023/blob/main/1_YOLO/README.md">YOLO 탐지 README</a> · <a href="https://github.com/tjdeo1102/JBNU_Capstone-2023/blob/main/2_QGIS/README.md">QGIS 플러그인 README</a></p>
+  </div>
+</section>
 
-</main><aside class="note-toc"><h2>이 글의 목차</h2><nav aria-label="이 글의 목차"><a href="#section-1">영상에서 지도까지</a>
-<a href="#section-2">결과</a></nav></aside></div><footer><a href="../#projects">모든 프로젝트 보기 ↑</a></footer></body></html>
+</main><aside class="note-toc"><h2>이 글의 목차</h2><nav aria-label="이 글의 목차">
+<a href="#detection-scope">점용 의심 후보 기준</a>
+<a href="#section-1">YOLOv8 탐지와 CSV 후처리</a>
+<a href="#qgis-review">QGIS 필지 대조와 검토</a>
+<a href="#section-2">시연과 수상</a>
+</nav></aside></div><footer><a href="../#projects">모든 프로젝트 보기 ↑</a></footer></body></html>
