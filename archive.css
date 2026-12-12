@@ -154,3 +154,19 @@ figcaption, .study figcaption, .heading span, .wordmark small {color: var(--mute
 .note-toc {max-height:calc(100vh - 2rem);overflow:auto}
 @media(max-width:1000px) {.note-toc {max-height:none}}
 .note-toc nav {gap:0}
+
+.visual picture {display:block;width:100%;height:100%}
+.visual .virtual-guitar-artwork,
+.feature figure:has(.virtual-guitar-artwork),
+.feature figure .virtual-guitar-artwork {background:#fff}
+.feature figure:has(.virtual-guitar-artwork) {padding:0}
+.note-actions .service-link {
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  padding:0 .8rem;
+  border-color:var(--edge);
+  border-radius:8px;
+  color:var(--accent);
+}
+.note-actions .service-link:is(:hover,:focus-visible) {background:var(--selected)}
