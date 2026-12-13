@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #05090b; color: #c7d5d7; }
+#unity-container { position: absolute; overflow: hidden; background: #05090b; }
+#unity-container.unity-desktop { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#unity-container.unity-mobile { position: fixed; width: 100%; height: 100%; }
+#unity-canvas { display: block; background: #05090b; }
+.unity-mobile #unity-canvas { width: 100%; height: 100%; }
+#unity-loading-bar { position: absolute; inset: 0 0 38px; overflow: hidden; background: #05090b; opacity: 1; transition: opacity 1.15s ease-in-out; will-change: opacity; z-index: 10; }
+.unity-mobile #unity-loading-bar { bottom: 0; }
+#unity-loading-bar.is-ready { opacity: 0; pointer-events: none; }
+.boot-grid { position: absolute; inset: 0; opacity: .29; background-image: linear-gradient(rgba(119,163,173,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(119,163,173,.14) 1px,transparent 1px); background-size: clamp(30px,5vw,64px) clamp(30px,5vw,64px); mask-image: radial-gradient(ellipse,black 10%,transparent 82%); }
+.boot-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Arial, sans-serif; text-align: center; }
+.hologram { position: relative; width: min(35vh,35vw,240px); aspect-ratio: 1; display: grid; place-items: center; }
+.holo-ring { position: absolute; inset: 0; border: 1px solid rgba(121,173,184,.35); border-radius: 50%; will-change: transform; animation: holo-orbit 18s linear infinite; }
+.holo-ring::before, .holo-ring::after { content: ''; position: absolute; background: #bc8c4b; opacity: .7; }
+.holo-ring::before { width: 1px; height: 9px; left: 50%; top: -5px; }
+.holo-ring::after { width: 9px; height: 1px; left: -5px; top: 50%; }
+.holo-ring-inner { inset: 13%; border-color: rgba(121,173,184,.16); animation-duration: 13s; animation-direction: reverse; }
+.holo-crystal-motion { width: 75%; height: 75%; will-change: transform; animation: holo-float 2s ease-in-out infinite alternate; }
+.holo-crystal { display: block; width: 100%; height: 100%; stroke: #8daeb5; stroke-width: 1; filter: drop-shadow(0 0 8px rgba(105,181,196,.24)); }
+@keyframes holo-orbit { from { transform: translateZ(0) rotate(0deg); } to { transform: translateZ(0) rotate(360deg); } }
+@keyframes holo-float { from { transform: translate3d(0, 5px, 0); } to { transform: translate3d(0, -9px, 0); } }
+.holo-fill { fill: rgba(96,146,158,.12); }
+.boot-progress { position: absolute; bottom: 13%; width: min(50%,420px); min-width: 160px; height: 5px; border: 1px solid #4a676d; padding: 1px; background: #0a1114; }
+#unity-progress-bar-full { width: 0%; height: 100%; background: #85aeb7; transition: width .15s linear; }
+.boot-status { position: absolute; bottom: 8%; color: #90a6a9; font-size: clamp(9px,1vw,12px); letter-spacing: .38em; }
+#unity-footer { position: relative; height: 38px; background: #0a1015; border-top: 1px solid #24363c; font-family: Arial,sans-serif; }
+.unity-mobile #unity-footer { display: none; }
+#unity-logo-title-footer { float: left; padding-left: 12px; color: #b8cbce; font-size: 12px; font-weight: bold; line-height: 38px; letter-spacing: .13em; }
+#unity-logo-title-footer span { color: #8faeb5; }
+.is-loading #unity-logo-title-footer { visibility: hidden; }
+#unity-build-title { float: right; color: #8ca2a5; margin-right: 10px; font-size: 10px; line-height: 38px; letter-spacing: .14em; }
+#unity-fullscreen-button { cursor: pointer; float: right; width: 38px; height: 38px; background: url('fullscreen-button.png') no-repeat center; }
+#unity-warning { position: absolute; z-index: 11; left: 50%; top: 5%; transform: translate(-50%); background: white; color: #111; padding: 10px; display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #unity-loading-bar { transition-duration: .35s; }
+  .holo-ring, .holo-crystal-motion { animation: none; }
+}
