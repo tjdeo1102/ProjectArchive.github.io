@@ -1,0 +1,10 @@
+{
+  "buildId": "chroma-shell-1.0.25-20261214-bbe3bf41",
+  "version": "1.0.25",
+  "data": {
+    "loader": "releases/chroma-shell-1.0.25-20261214-bbe3bf41/Build/chroma-shell-1.0.25-20261214-bbe3bf41.loader.js",
+    "data": "releases/chroma-shell-1.0.25-20261214-bbe3bf41/Build/chroma-shell-1.0.25-20261214-bbe3bf41.data.unityweb",
+    "framework": "releases/chroma-shell-1.0.25-20261214-bbe3bf41/Build/chroma-shell-1.0.25-20261214-bbe3bf41.framework.js.unityweb",
+    "wasm": "releases/chroma-shell-1.0.25-20261214-bbe3bf41/Build/chroma-shell-1.0.25-20261214-bbe3bf41.wasm.unityweb"
+  }
+}

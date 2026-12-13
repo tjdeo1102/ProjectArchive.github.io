@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Chroma Shell</title>
+    <meta name="chroma-shell-build" content="chroma-shell-1.0.25-20261214-bbe3bf41">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=hologram-fade">
+    <link rel="stylesheet" href="releases/chroma-shell-1.0.25-20261214-bbe3bf41/TemplateData/style.css?v=hologram-fade">
   </head>
   <body class="is-loading">
     <div id="unity-container" class="unity-desktop">
@@ -96,14 +97,14 @@
         updateBannerVisibility();
       }
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/ChromaShell-WebGL-loading-verified.loader.js";
+      var buildUrl = "releases/chroma-shell-1.0.25-20261214-bbe3bf41/Build";
+      var loaderUrl = buildUrl + "/chroma-shell-1.0.25-20261214-bbe3bf41.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/ChromaShell-WebGL-loading-verified.data.unityweb",
-        frameworkUrl: buildUrl + "/ChromaShell-WebGL-loading-verified.framework.js.unityweb",
-        codeUrl: buildUrl + "/ChromaShell-WebGL-loading-verified.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
+        dataUrl: buildUrl + "/chroma-shell-1.0.25-20261214-bbe3bf41.data.unityweb",
+        frameworkUrl: buildUrl + "/chroma-shell-1.0.25-20261214-bbe3bf41.framework.js.unityweb",
+        codeUrl: buildUrl + "/chroma-shell-1.0.25-20261214-bbe3bf41.wasm.unityweb",
+        streamingAssetsUrl: "releases/chroma-shell-1.0.25-20261214-bbe3bf41/StreamingAssets",
         companyName: "SquareGame",
         productName: "Square Game",
         productVersion: "1.0.25",
@@ -116,9 +117,8 @@
         // },
       };
 
-
       // Reassemble split static downloads before Unity consumes them.
-      const splitFiles = new Map(Object.entries({"Build/ChromaShell-WebGL-loading-verified.data.unityweb":{"parts":7,"bytes":61873773},"StreamingAssets/aa/WebGL/gameplay_prefabs_scenes_all_7af25c0043f669887925999a3c5b54aa.bundle":{"parts":2,"bytes":14416711},"StreamingAssets/aa/WebGL/ui_mainmenu_assets_all_aa544846a4cce43cbd7289df434c4a2c.bundle":{"parts":5,"bytes":42203169},"StreamingAssets/aa/WebGL/ui_mainmenu_scenes_all_4b486a8f43cd7f7073802ac53cc13398.bundle":{"parts":4,"bytes":34131756}}).map(([path, file]) =>
+      const splitFiles = new Map(Object.entries({"releases/chroma-shell-1.0.25-20261214-bbe3bf41/Build/chroma-shell-1.0.25-20261214-bbe3bf41.data.unityweb":{"parts":10,"bytes":73380285},"releases/chroma-shell-1.0.25-20261214-bbe3bf41/Build/chroma-shell-1.0.25-20261214-bbe3bf41.wasm.unityweb":{"parts":2,"bytes":9717470},"releases/chroma-shell-1.0.25-20261214-bbe3bf41/StreamingAssets/aa/WebGL/gameplay_prefabs_scenes_all_022fd0b25405fa563cf576bf18a955c9.bundle":{"parts":2,"bytes":14226436},"releases/chroma-shell-1.0.25-20261214-bbe3bf41/StreamingAssets/aa/WebGL/ui_ingame_assets_all_7dffee000a5949379e65d06d2b863966.bundle":{"parts":2,"bytes":9898296},"releases/chroma-shell-1.0.25-20261214-bbe3bf41/StreamingAssets/aa/WebGL/ui_mainmenu_assets_all_d4d6467b3f83f5fea3c32b3d67eeaa39.bundle":{"parts":6,"bytes":42203190},"releases/chroma-shell-1.0.25-20261214-bbe3bf41/StreamingAssets/aa/WebGL/ui_mainmenu_scenes_all_e8cd1243039e567171993545a5baccdf.bundle":{"parts":7,"bytes":49014583}}).map(([path, file]) =>
         [new URL(path, document.baseURI).pathname, file]));
       const browserFetch = window.fetch.bind(window);
       window.fetch = async function (input, options) {
