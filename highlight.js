@@ -18,7 +18,7 @@
     kicker.append(...card.querySelector('small').cloneNode(true).childNodes);
     const title = document.createElement('h1');
     title.textContent = card.querySelector('h3').textContent;
-    copy.append(kicker, title, card.querySelector('.body p').cloneNode(true), card.querySelector('.note-actions').cloneNode(true));
+    copy.append(kicker, title, card.querySelector('.body .card-summary, .body p').cloneNode(true), card.querySelector('.note-actions').cloneNode(true));
     const figure = document.createElement('figure');
     const media = card.querySelector('.visual img, .night').cloneNode(true);
     if (media.tagName === 'IMG') media.loading = 'lazy';

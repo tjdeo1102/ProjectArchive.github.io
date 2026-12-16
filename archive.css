@@ -48,6 +48,8 @@ header {border-color:var(--edge)}
 .grid article {background:white;border:1px solid var(--edge);border-radius:12px;overflow:hidden;padding-bottom:0;display:flex;flex-direction:column}
 .grid .body {padding:1rem 1.15rem;display:flex;flex-direction:column;flex:1}
 .body p,.body small {color:var(--muted)}
+.card-summary {color:var(--muted);margin:.5rem 0 .25rem;padding-inline-start:1.05em}
+.card-summary li::marker {color:var(--accent)}
 .grid .note-actions {margin:auto 0 0;padding-top:1rem}
 .note-actions {gap:.45rem}
 .note-actions .note-link {display:inline-flex;gap:.5rem;align-items:center;background:var(--ink);border-color:var(--ink);border-radius:8px}
