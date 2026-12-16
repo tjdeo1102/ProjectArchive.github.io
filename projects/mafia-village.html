@@ -1,5 +1,20 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>마피아 마을 · 곽성대</title><link rel="stylesheet" href="../archive.css"></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>마피아 마을 · 곽성대</title><link rel="stylesheet" href="../archive.css">
+<style>
+.study .mafia-figure { margin: 1.1rem 0 1.6rem; padding: .95rem; border: 1px solid var(--edge); border-radius: .8rem; background: var(--panel); }
+.study .mafia-figure figcaption { margin: 0 0 .7rem; padding: 0; background: transparent; color: var(--ink); font-weight: 700; }
+.mafia-diagram { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .55rem; padding: 0; margin: 0; list-style: none; }
+.mafia-diagram > li { padding: .7rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--paper); }
+.mafia-diagram strong, .mafia-diagram span { display: block; }
+.mafia-diagram strong { margin-bottom: .18rem; color: var(--accent); font-size: .9rem; }
+.mafia-diagram span { color: var(--muted); font-size: .82rem; line-height: 1.5; }
+@media (max-width: 430px) {
+  .study .mafia-figure { padding: .7rem; }
+  .mafia-diagram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mafia-diagram--compare { grid-template-columns: 1fr; }
+}
+</style>
+</head>
 <body><a class="skip" href="#note">본문 바로가기</a><header><a class="wordmark" href="../">곽성대 <small>/ 소프트웨어 개발자</small></a><nav><a href="../#projects">작품 목록</a></nav></header>
 <div class="notebook"><aside class="note-sidebar">
 <details open><summary>서비스와 연구</summary><nav aria-label="서비스와 연구">
@@ -32,15 +47,33 @@
   <h2>게임 규칙과 NPC 대화 사이에서</h2>
   <div>
     <h3>진행은 고정하고, 발언과 판단에 여지를 두기</h3>
-    <p>마피아 게임의 하루가 자연스럽게 흘러가도록 낮의 이동과 대화, 회의, 투표, 밤 행동의 순서와 판정은 Unity가 맡았습니다. 처음에는 NPC가 같은 주제를 반복하는 문제도 코드와 프롬프트를 번갈아 손보며 해결하려 했습니다. 그런데 대화 주제와 응답 방식까지 세세하게 정할수록 발언이 정해진 순서대로 흘러가는 경우가 많았습니다. 최종적으로 발언 내용과 의심은 직전 대화와 각 주민이 알고 있는 기록을 바탕으로 모델이 결정하도록 했습니다.</p>
+    <p>대화가 뻔해지는 문제를 줄이려고 코드와 프롬프트를 번갈아 손봤습니다. 대화 주제와 응답 방식을 세세하게 정할수록 발언이 정해진 순서대로 반복되는 경우가 많았습니다. 하루의 순서와 판정은 Unity에 두고, 발언과 의심은 주민의 기억과 직전 대화를 바탕으로 모델이 결정하도록 했습니다.</p>
+    <figure class="mafia-figure" aria-labelledby="mafia-game-flow">
+      <figcaption id="mafia-game-flow">낮에 들은 말이 회의와 투표까지 이어지는 흐름</figcaption>
+      <ol class="mafia-diagram" role="list">
+        <li><strong>낮 대화</strong><span>이동 중 만난 주민과 대화</span></li>
+        <li><strong>회의</strong><span>발언과 반론을 듣고 의심도 갱신</span></li>
+        <li><strong>투표</strong><span>저장한 판단을 사용하고 과반수 집계</span></li>
+        <li><strong>밤 행동</strong><span>마피아의 대상 선택과 결과 반영</span></li>
+      </ol>
+    </figure>
     <p>낮에 들은 말이 회의와 투표까지 이어지도록, 대화와 회의가 끝날 때 후보별 의심도나 제거 우선순위를 갱신했습니다. 투표와 밤 행동은 저장된 판단을 읽고, 유효한 후보와 기권은 게임 규칙으로 처리합니다. 공유 대화에 상대의 비공개 역할과 전략까지 들어가던 경로도 찾아 수정했습니다. 개인 단서와 페르소나는 해당 주민에게만 전달하고, 길어진 요청에서 중복되는 대화는 줄이되 판단에 필요한 사건은 남겼습니다.</p>
   </div>
 </section>
 <section id="town-news">
   <h2>뉴스가 대화를 바꿀 거라고 기대했을 때</h2>
   <div>
-    <p>매번 비슷한 주제로 대화가 시작되는 문제를 줄이기 위해, 턴 중간에 새로운 이야깃거리나 단서가 들어오는 사회자 뉴스를 설계했습니다. 첫날에는 마피아의 취향을 간접적으로 알리고, 다음 날에는 피해자의 공개 프로필과 방문 장소를 전합니다. 정보상·비밀요원 사건에서는 일부 주민에게만 단서를 주고, 닷새째부터 방송을 멈춰 그동안 들은 말과 기존 단서로 추리를 이어가게 했습니다.</p>
-    <p>기대했던 만큼 대화의 흐름이 크게 달라지지는 않았습니다. 시험 중에는 실제 사건과 관련이 없는 뉴스가 나와도 NPC가 발언에서 아예 언급하지 않는 경우가 많았습니다. 이후 어떤 공지가 실제 대화나 의심에 이어지는지 보려면, 뉴스 횟수와 함께 사건과의 관련성과 전달 시점을 살펴봐야겠다고 생각했습니다. 기사 문안은 모델이 생성하되, 피해자와 동선은 게임 기록을 사용하고 소문은 확인된 사실과 구분해 보여주도록 했습니다.</p>
+    <p>같은 주제로 대화가 반복돼, 하루 중간에 새로운 이야깃거리나 추리 단서를 주는 사회자 뉴스를 넣었습니다. 닷새째에는 방송을 끊고 주민들이 들었던 말과 이미 얻은 정보로 추리를 이어가도록 했습니다.</p>
+    <figure class="mafia-figure" aria-labelledby="mafia-news-flow">
+      <figcaption id="mafia-news-flow">일차별로 달라지는 뉴스와 단서</figcaption>
+      <ol class="mafia-diagram" role="list">
+        <li><strong>1일 차</strong><span>마피아의 취향을 암시하는 공개 뉴스</span></li>
+        <li><strong>2일 차</strong><span>실제 피해자의 프로필과 방문 장소</span></li>
+        <li><strong>3일 차</strong><span>정보상·비밀요원에게만 개인 단서</span></li>
+        <li><strong>5일 차 이후</strong><span>방송이 끊기고 기존 단서로 추리</span></li>
+      </ol>
+    </figure>
+    <p>기대했던 만큼 대화의 흐름이 크게 달라지지는 않았습니다. 시험 중에는 실제 사건과 관련이 없는 뉴스가 나와도 NPC가 발언에서 아예 언급하지 않는 경우가 많았습니다. 다음 실험에서는 어떤 뉴스가 이후 발언이나 의심에 다시 등장했는지도 볼 계획입니다. 기사 문안은 모델이 생성하되, 피해자와 동선은 게임 기록을 사용하고 소문은 확인된 사실과 구분해 보여주도록 했습니다.</p>
   </div>
 </section>
 <section id="agent-service">
@@ -62,7 +95,15 @@
 <section id="benchmark">
   <h2>다음 실험에서 비교할 것</h2>
   <div>
-    <p>모델을 바꾸고 느낀 차이를 수치로 확인하기 위해, 다음 빌드에서는 팀의 벤치마크 절차를 참고해 여러 모델과 프롬프트 설정을 반복 비교할 계획입니다. 참가 인원, 역할 구성, 단계별 시간과 시드 목록을 맞추고 모델과 프롬프트를 한 번에 하나씩 바꿉니다. 역할 추론·투표 정확도와 게임 상태에 어긋나는 행동을 집계하고, 모델 처리 시간과 대기 시간을 구분해 살펴볼 계획입니다.</p>
+    <p>팀의 벤치마크 절차를 참고해, 모델을 바꿨을 때의 체감 차이를 반복 실험으로 확인할 계획입니다.</p>
+    <figure class="mafia-figure" aria-labelledby="mafia-evaluation-plan">
+      <figcaption id="mafia-evaluation-plan">모델과 프롬프트를 비교하는 실험 계획</figcaption>
+      <ul class="mafia-diagram mafia-diagram--compare" role="list">
+        <li><strong>고정할 조건</strong><span>참가 인원, 역할 구성, 단계별 시간, 시드 목록</span></li>
+        <li><strong>바꿀 조건</strong><span>모델과 프롬프트 설정을 한 번에 하나씩 변경</span></li>
+        <li><strong>기록할 지표</strong><span>역할·투표 정확도, 규칙과 어긋난 행동, 큐 대기와 모델 처리 시간</span></li>
+      </ul>
+    </figure>
     <p>대화가 자연스러운지와 참가자가 이질감을 느끼는지는 플레이 기록을 함께 보고 판단할 항목입니다. 기존 팀의 벤치마크를 참고하되, 위에서 기록한 GPT 사용 후의 체감 차이는 새 비교 실험에서 확인할 가설로 남겨두었습니다.</p>
     <p>팀 자료 · <a href="https://team-asp-github-io.vercel.app/projects/mafia-simulation">프로젝트 브리프</a> · <a href="https://team-asp-github-io.vercel.app/?tab=benchmark">팀 벤치마크</a></p>
   </div>
