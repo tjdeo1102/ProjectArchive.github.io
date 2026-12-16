@@ -50,12 +50,10 @@ header {border-color:var(--edge)}
 .body p,.body small {color:var(--muted)}
 .card-summary {color:var(--muted);margin:.5rem 0 .25rem;padding-inline-start:1.05em}
 .card-summary li::marker {color:var(--accent)}
+.grid .body > h3 + .card-summary {margin-block-start:.25rem}
+.visual .animated-preview {display:block;height:100%}
 @media (min-width:621px) {
   .grid .body > small {min-block-size:1.4rem}
-  #projects .grid .body > h3 {min-block-size:2lh}
-}
-@media (min-width:621px) and (max-width:850px) {
-  #game-projects .grid .body > h3 {min-block-size:2lh}
 }
 .grid .note-actions {margin:auto 0 0;padding-top:1rem}
 .note-actions {gap:.45rem}
